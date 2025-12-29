@@ -1,0 +1,17 @@
+version: '3'
+services:
+  microservice1:
+    build:
+      context: ./microservice1
+    image: microservice1:latest
+    ports:
+      - "6001:5001"
+    container_name: microservice1
+
+  microservice2:
+    build:
+      context: ./microservice2
+    image: microservice2:latest
+    ports:
+      - "6002:5002"
+    container_name: microservice2

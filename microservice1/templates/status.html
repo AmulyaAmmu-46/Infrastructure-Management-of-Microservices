@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Microservice Status</title>
+  <style>
+    body {
+      background-color: #f4f4f4;
+      font-family: 'Courier New', Courier, monospace;
+      padding: 2rem;
+    }
+
+    .json-container {
+      background: #fff;
+      padding: 1rem 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      max-width: 600px;
+      margin: auto;
+      overflow-x: auto;
+    }
+
+    h1 {
+      text-align: center;
+      color: #222;
+    }
+
+    .json-entry {
+      margin: 0.5rem 0;
+    }
+
+    .key {
+      color: #005cc5;
+      font-weight: bold;
+    }
+
+    .value {
+      color: #d73a49;
+    }
+  </style>
+</head>
+<body>
+  <h1>Microservice 1 Status</h1>
+  <div class="json-container">
+    <div class="json-entry"><span class="key">Description:</span> <span class="value">{{ data.description }}</span></div>
+    <div class="json-entry"><span class="key">Service:</span> <span class="value">{{ data.service }}</span></div>
+    <div class="json-entry"><span class="key">Status:</span> <span class="value">{{ data.status }}</span></div>
+  </div>
+</body>
+</html>

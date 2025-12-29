@@ -1,0 +1,16 @@
+
+- name: Deploy Microservices
+  hosts: localhost
+  connection: local
+  tasks:
+    - name: Build Docker images
+      command: docker build -t microservice{{ item }} ./microservice{{ item }}
+      with_items:
+        - 1
+        - 2
+
+    - name: Run Docker containers
+      command: docker run -d -p 500{{ item }}:500{{ item }} --name ms{{ item }} microservice{{ item }}
+      with_items:
+        - 1
+        - 2

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Microservice Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <h1>Microservice Status Dashboard</h1>
+  <div class="dashboard" id="dashboard"></div>
+
+  <script>
+    const services = [
+      { name: "Microservice 1", url: "http://localhost:6001" },
+      { name: "Microservice 2", url: "http://localhost:6002" }
+    ];
+
+    const dashboard = document.getElementById('dashboard');
+
+    services.forEach(service => {
+      fetch(service.url)
+        .then(res => res.json())
+        .then(data => {
+          const card = document.createElement('div');
+          card.className = `card ${data.status.toLowerCase()}`;
+          card.innerHTML = `
+            <div class="title">${data.service}</div>
+            <div class="status">Status: ${data.status}</div>
+            <div class="description">${data.description}</div>
+          `;
+          dashboard.appendChild(card);
+        })
+        .catch(err => {
+          const card = document.createElement('div');
+          card.className = "card stopped";
+          card.innerHTML = `
+            <div class="title">${service.name}</div>
+            <div class="status">Status: Error</div>
+            <div class="description">Could not connect to ${service.url}</div>
+          `;
+          dashboard.appendChild(card);
+        });
+    });
+  </script>
+</body>
+</html>
